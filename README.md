@@ -33,7 +33,7 @@ The header and its search results, the sidebar, the theme window and the
 toasts are liquid glass, to [docs/liquid-glass-spec.md](docs/liquid-glass-spec.md):
 they bend the page behind them in Chromium, and are frosted with lit edges
 elsewhere. The calculators and cards are content, so they stay plain.
-`js/glass-page.js` and `css/liquid-glass.css` are copied from the spec
+`js/glass-page.js`, `js/glass-blobs.js` and `css/liquid-glass.css` are copied from the spec
 unchanged; `js/glass.js` says what is glass here. Graphics Low in the theme
 window brings back the plain frosted glass.
 
