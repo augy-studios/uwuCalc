@@ -33,8 +33,8 @@ The header and its search results, the sidebar, the theme window and the
 toasts are liquid glass, to [docs/liquid-glass-spec.md](docs/liquid-glass-spec.md):
 they bend the page behind them in Chromium, and are frosted with lit edges
 elsewhere. The calculators and cards are content, so they stay plain.
-`js/glass-page.js`, `js/glass-blobs.js` and `css/liquid-glass.css` are copied from the spec
-unchanged; `js/glass.js` says what is glass here. Graphics Low in the theme
+`glass-page.js`, `glass-blobs.js` and `liquid-glass.css` in `main-site/` are copied from the spec
+unchanged; `main-site/js/glass.js` says what is glass here. Graphics Low in the theme
 window brings back the plain frosted glass.
 
 ## Calculator categories
@@ -156,35 +156,36 @@ Calculators specific to Singapore's tax system, CPF, housing, and national servi
 ```text
 uwuCalc/
   docs/                   liquid-glass-spec.md, how the liquid glass works
-  index.html              Home page (basic/scientific calc + discover grid)
-  calc-template.html      Template for all calculator pages
-  vercel.json             Vercel deployment config (rewrites /:slug to API)
-  sw.js                   Service worker for offline caching
-  manifest.json           PWA manifest
-  css/
-    global.css            All styles, themes, and responsive layout
-    liquid-glass.css      Liquid glass, copied from the spec
-  js/
-    glass.js              What is liquid glass here
-    glass-page.js         Liquid glass, copied from the spec
-    registry.js           Central registry of all 213 calculators
-    home.js               Sidebar builder + discover grid + category pills
-    calc-page.js          Calculator page renderer + engine dispatcher
-    search.js             Instant search across all calculators
-    favourites.js         Star/unstar calculators (localStorage)
-    history.js            Per-calculator history log (localStorage)
-    theme.js              7-theme colour switcher
-    script.js             Shared utilities, sidebar toggle, keyboard shortcuts, SW registration
-    basic-calculator.js   Basic/scientific calculator widget
-  engines/
-    financial.js          63 financial calculators
-    fitness.js            30 fitness & health calculators
-    math.js               44 math calculators
-    other.js              54 other/utility calculators
-    usa.js                13 US-centric calculators
-    sg.js                 9 Singapore-centric calculators
-  api/
-    calc/[slug].js        Vercel serverless function (renders calc-template)
+  main-site/              The website: Vercel's Root Directory
+    index.html              Home page (basic/scientific calc + discover grid)
+    calc-template.html      Template for all calculator pages
+    vercel.json             Vercel deployment config (rewrites /:slug to API)
+    sw.js                   Service worker for offline caching
+    manifest.json           PWA manifest
+    css/
+      global.css            All styles, themes, and responsive layout
+      liquid-glass.css      Liquid glass, copied from the spec
+    js/
+      glass.js              What is liquid glass here
+      glass-page.js         Liquid glass, copied from the spec
+      registry.js           Central registry of all 213 calculators
+      home.js               Sidebar builder + discover grid + category pills
+      calc-page.js          Calculator page renderer + engine dispatcher
+      search.js             Instant search across all calculators
+      favourites.js         Star/unstar calculators (localStorage)
+      history.js            Per-calculator history log (localStorage)
+      theme.js              7-theme colour switcher
+      script.js             Shared utilities, sidebar toggle, keyboard shortcuts, SW registration
+      basic-calculator.js   Basic/scientific calculator widget
+    engines/
+      financial.js          63 financial calculators
+      fitness.js            30 fitness & health calculators
+      math.js               44 math calculators
+      other.js              54 other/utility calculators
+      usa.js                13 US-centric calculators
+      sg.js                 9 Singapore-centric calculators
+    api/
+      calc/[slug].js        Vercel serverless function (renders calc-template)
 ```
 
 ## Development
@@ -195,6 +196,7 @@ To run locally:
 
 ```bash
 npm i -g vercel
+cd main-site
 vercel dev
 ```
 
