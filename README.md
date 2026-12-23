@@ -6,7 +6,7 @@ A collection of **213 calculators** built as a fast, offline-capable Progressive
 
 - **213 calculators** across 6 categories, all running client-side with no server round-trips
 - **Progressive Web App** — install to your home screen and use offline
-- **Liquid glass** — on the header, sidebar, dialog and toasts, with a High and Low graphics setting
+- **Liquid glass** on the header, sidebar, dialog and toasts, with a High and Low graphics setting
 - **Favourites** — star any calculator to pin it for quick access; favourites appear in the sidebar and as a dedicated category tab (persisted in localStorage)
 - **Calculation history** — each calculator keeps a timestamped log of past calculations with full input variables; click any history entry to restore all fields
 - **Search** — instant fuzzy search across all calculators; supports `?q=` URL parameter for direct linking
