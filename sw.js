@@ -1,10 +1,11 @@
 // Bump on every deploy that changes anything this worker serves. The browser
 // only sees an update when this file changes byte for byte, so a version left
 // alone is an update prompt nobody ever sees.
-const VERSION = 'v21';
+const VERSION = 'v22';
 const CACHE_NAME = `uwucalc-${VERSION}`;
 const STATIC_ASSETS = [
   '/',
+  '/css/liquid-glass.css',
   '/css/global.css',
   '/js/registry.js',
   '/js/icons.js',
@@ -19,6 +20,8 @@ const STATIC_ASSETS = [
   '/js/home.js',
   '/js/calc-page.js',
   '/js/basic-calculator.js',
+  '/js/glass.js',
+  '/js/glass-page.js',
   '/engines/financial.js',
   '/engines/fitness.js',
   '/engines/math.js',

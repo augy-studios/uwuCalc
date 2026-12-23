@@ -6,6 +6,7 @@ A collection of **213 calculators** built as a fast, offline-capable Progressive
 
 - **213 calculators** across 6 categories, all running client-side with no server round-trips
 - **Progressive Web App** — install to your home screen and use offline
+- **Liquid glass** — on the header, sidebar, dialog and toasts, with a High and Low graphics setting
 - **Favourites** — star any calculator to pin it for quick access; favourites appear in the sidebar and as a dedicated category tab (persisted in localStorage)
 - **Calculation history** — each calculator keeps a timestamped log of past calculations with full input variables; click any history entry to restore all fields
 - **Search** — instant fuzzy search across all calculators; supports `?q=` URL parameter for direct linking
@@ -25,6 +26,16 @@ Visit the home page and either:
 4. Navigate the **sidebar** — categories are collapsed by default and auto-expand when you're on a calculator in that category; favourites section appears at the top
 
 Every calculator page is available at `/{id}` (e.g. `/mortgage`, `/bmi`, `/cpf`).
+
+## Liquid glass
+
+The header and its search results, the sidebar, the theme window and the
+toasts are liquid glass, to [docs/liquid-glass-spec.md](docs/liquid-glass-spec.md):
+they bend the page behind them in Chromium, and are frosted with lit edges
+elsewhere. The calculators and cards are content, so they stay plain.
+`js/glass-page.js` and `css/liquid-glass.css` are copied from the spec
+unchanged; `js/glass.js` says what is glass here. Graphics Low in the theme
+window brings back the plain frosted glass.
 
 ## Calculator categories
 
@@ -144,6 +155,7 @@ Calculators specific to Singapore's tax system, CPF, housing, and national servi
 
 ```text
 uwuCalc/
+  docs/                   liquid-glass-spec.md, how the liquid glass works
   index.html              Home page (basic/scientific calc + discover grid)
   calc-template.html      Template for all calculator pages
   vercel.json             Vercel deployment config (rewrites /:slug to API)
@@ -151,7 +163,10 @@ uwuCalc/
   manifest.json           PWA manifest
   css/
     global.css            All styles, themes, and responsive layout
+    liquid-glass.css      Liquid glass, copied from the spec
   js/
+    glass.js              What is liquid glass here
+    glass-page.js         Liquid glass, copied from the spec
     registry.js           Central registry of all 213 calculators
     home.js               Sidebar builder + discover grid + category pills
     calc-page.js          Calculator page renderer + engine dispatcher
